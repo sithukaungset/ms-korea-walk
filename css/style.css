@@ -23,8 +23,9 @@ canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 .defs { position: absolute; }
 kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--stroke1); border-bottom-width: 2px; border-radius: var(--r-s); background: var(--bg1); color: var(--fg2); font: 600 11px/16px var(--font); text-align: center; }
 .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-body.touch .keys-only, body.touch #moves-list kbd { display: none !important; }
+body.touch .keys-only, body.touch #moves-list kbd, body.compact #moves-list kbd { display: none !important; }
 body:not(.touch) .touch-only { display: none !important; }
+body:not(.compact) .compact-only { display: none !important; }
 
 /* ---- full-screen layers */
 .screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; animation: fade 0.2s cubic-bezier(0, 0, 0, 1) both; overflow: auto; }
@@ -243,24 +244,19 @@ body.touch #minimap { display: none !important; }
 .ach-list li span { color: var(--fg3); font-size: 12px; }
 .ach-list li:not(.got) { opacity: 0.7; }
 
-/* On a phone the Moves panel covers the walk, so it starts closed behind a small toggle. */
-body.touch #moves { left: auto; right: calc(10px + var(--safe-r)); transform: none; width: min(220px, 58vw); justify-items: end; bottom: calc(186px + var(--safe-b)); gap: 6px; }
-body.touch #btn-moves { display: inline-flex; }
-body.touch #moves.closed #moves-list { display: none !important; }
-body.touch #moves:not(.closed) #btn-moves { background: var(--brand); color: #fff; border-color: transparent; }
-body.touch #moves-list { grid-template-columns: 1fr; padding: 6px; gap: 6px; width: 100%; }
-body.touch .moves-tabs { grid-auto-flow: column; justify-content: start; }
-body.touch .moves-acts { grid-auto-flow: column; }
-body.touch .moves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-body.touch .moves-grid button, body.touch .moves-acts button { padding: 6px 8px; font-size: 12px; justify-content: center; }
-body.touch #moves-list kbd { display: none !important; }
+/* On a phone (or LinkedIn's in-app browser) the Moves panel covers the walk, so it starts closed. */
+body.compact #moves { left: auto; right: calc(10px + var(--safe-r)); transform: none; width: min(220px, 58vw); justify-items: end; bottom: calc(186px + var(--safe-b)); gap: 6px; }
+body.compact #btn-moves { display: inline-flex; }
+body.compact #moves.closed #moves-list { display: none !important; }
+body.compact #moves:not(.closed) #btn-moves { background: var(--brand); color: #fff; border-color: transparent; }
+body.compact #moves-list { grid-template-columns: 1fr; padding: 6px; gap: 6px; width: 100%; }
+body.compact .moves-tabs { grid-auto-flow: column; justify-content: start; }
+body.compact .moves-acts { grid-auto-flow: column; }
+body.compact .moves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.compact .moves-grid button, body.compact .moves-acts button { padding: 6px 8px; font-size: 12px; justify-content: center; }
 
 @media (max-width: 760px), (max-height: 560px) {
   .dialog { padding: 18px; }
-  body:not(.touch) #moves-list { grid-template-columns: 1fr; }
-  body:not(.touch) .moves-tabs { grid-auto-flow: column; justify-content: start; }
-  body:not(.touch) .moves-acts { grid-auto-flow: column; }
-  body:not(.touch) #moves { left: auto; right: calc(8px + var(--safe-r)); transform: none; width: min(330px, 56vw); justify-items: end; bottom: calc(190px + var(--safe-b)); }
   #card { top: auto; bottom: calc(12px + var(--safe-b)); right: 50%; transform: translateX(50%); }
   #compass { width: 38vw; }
   .hud-btn .lbl { display: none; }
