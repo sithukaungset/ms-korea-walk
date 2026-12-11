@@ -134,7 +134,7 @@ export const DESIGN = {
     note: 'Invented for the game: the real towers carry no free-standing Microsoft sign. A low plinth with the four-colour logo and the name, on the plaza where the walk begins.',
     at: { x: 18.2, z: 29.6 }, front_bearing_deg: 196,
     plinth: { width_m: 4.4, depth_m: 0.7, height_m: 0.95, color: '#e8e6e1' },
-    logo_m: 0.62, text: 'Microsoft', text_ko: '한국마이크로소프트', logo_colors: ['#f25022', '#7fba00', '#00a4ef', '#ffb900'],
+    logo_m: 0.62, text: 'Microsoft Korea', text_ko: '한국마이크로소프트', logo_colors: ['#f25022', '#7fba00', '#00a4ef', '#ffb900'],
   },
   tour: {
     name: 'Round the K Twin Towers',

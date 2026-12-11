@@ -704,8 +704,12 @@ function sign() {
   const tex = labelTexture(1024, Math.round((1024 * lh) / lw), (c, cw, ch) => {
     c.fillStyle = S.plinth.color; c.fillRect(0, 0, cw, ch);
     c.fillStyle = '#5e5e5e'; c.textBaseline = 'alphabetic';
-    c.font = `600 ${Math.round(ch * 0.6)}px "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif`;
-    c.fillText(S.text, 44, ch * 0.62);
+    const face = '"Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif';
+    let size = Math.round(ch * 0.58);
+    c.font = `600 ${size}px ${face}`;
+    const max = cw - 88;
+    while (size > 24 && c.measureText(S.text).width > max) { size -= 2; c.font = `600 ${size}px ${face}`; }
+    c.fillText(S.text, 44, ch * 0.58);
     c.fillStyle = '#7a7a7a';
     c.font = `500 ${Math.round(ch * 0.2)}px "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
     c.fillText(S.text_ko, 50, ch * 0.9);
