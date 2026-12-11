@@ -4,6 +4,12 @@ A fan-made walk around The K Twin Towers in Gwanghwamun, Seoul, where Microsoft 
 
 This is not an official Microsoft product. Microsoft and the Microsoft logo are trademarks of the Microsoft group of companies. The towers belong to their owners.
 
+## Live
+
+The walk is published at https://sithukaungset.github.io/ms-korea-walk/
+
+That page is the static walk. Other people in the same place, chat, and the shared DJ need the Node server below.
+
 ## Run it
 
 You need Node.js 18 or newer. No packages to install.
