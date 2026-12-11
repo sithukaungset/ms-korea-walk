@@ -243,13 +243,24 @@ body.touch #minimap { display: none !important; }
 .ach-list li span { color: var(--fg3); font-size: 12px; }
 .ach-list li:not(.got) { opacity: 0.7; }
 
+/* On a phone the Moves panel covers the walk, so it starts closed behind a small toggle. */
+body.touch #moves { left: auto; right: calc(10px + var(--safe-r)); transform: none; width: min(220px, 58vw); justify-items: end; bottom: calc(186px + var(--safe-b)); gap: 6px; }
+body.touch #btn-moves { display: inline-flex; }
+body.touch #moves.closed #moves-list { display: none !important; }
+body.touch #moves:not(.closed) #btn-moves { background: var(--brand); color: #fff; border-color: transparent; }
+body.touch #moves-list { grid-template-columns: 1fr; padding: 6px; gap: 6px; width: 100%; }
+body.touch .moves-tabs { grid-auto-flow: column; justify-content: start; }
+body.touch .moves-acts { grid-auto-flow: column; }
+body.touch .moves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.touch .moves-grid button, body.touch .moves-acts button { padding: 6px 8px; font-size: 12px; justify-content: center; }
+body.touch #moves-list kbd { display: none !important; }
+
 @media (max-width: 760px), (max-height: 560px) {
   .dialog { padding: 18px; }
-  #moves-list { grid-template-columns: 1fr; }
-  .moves-tabs { grid-auto-flow: column; justify-content: start; }
-  .moves-acts { grid-auto-flow: column; }
-  #moves { left: auto; right: calc(8px + var(--safe-r)); transform: none; width: min(330px, 56vw); justify-items: end; bottom: calc(190px + var(--safe-b)); }
-  body.touch #moves-list { transform-origin: bottom right; }
+  body:not(.touch) #moves-list { grid-template-columns: 1fr; }
+  body:not(.touch) .moves-tabs { grid-auto-flow: column; justify-content: start; }
+  body:not(.touch) .moves-acts { grid-auto-flow: column; }
+  body:not(.touch) #moves { left: auto; right: calc(8px + var(--safe-r)); transform: none; width: min(330px, 56vw); justify-items: end; bottom: calc(190px + var(--safe-b)); }
   #card { top: auto; bottom: calc(12px + var(--safe-b)); right: 50%; transform: translateX(50%); }
   #compass { width: 38vw; }
   .hud-btn .lbl { display: none; }

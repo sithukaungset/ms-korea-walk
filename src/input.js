@@ -83,18 +83,34 @@ export function initInput() {
   const horn = $('btn-horn');
   horn.addEventListener('pointerdown', () => { In.horn = true; emit('act', 'horn', true); });
   for (const n of ['pointerup', 'pointercancel', 'pointerleave']) horn.addEventListener(n, () => { if (In.horn) { In.horn = false; emit('act', 'horn', false); } });
-  for (const b of document.querySelectorAll('#moves [data-move]')) b.addEventListener('click', () => { emit('act', 'move', Number(b.dataset.move)); b.blur(); });
+  const moves = $('moves'), btnMoves = $('btn-moves');
+  const setMovesOpen = (shown) => {
+    moves.classList.toggle('closed', !shown);
+    btnMoves.setAttribute('aria-expanded', String(shown));
+    btnMoves.textContent = shown ? 'Hide' : 'Moves';
+  };
+  for (const b of document.querySelectorAll('#moves [data-move]')) b.addEventListener('click', () => {
+    emit('act', 'move', Number(b.dataset.move)); b.blur();
+    if (isTouch()) setMovesOpen(false);
+  });
   for (const b of document.querySelectorAll('#moves [data-fun]')) b.addEventListener('click', () => {
     const f = b.dataset.fun;
     if (['hello', 'cheer', 'applaud', 'highfive'].includes(f)) emit('act', 'emote', f); else emit('act', f);
     b.blur();
+    if (isTouch()) setMovesOpen(false);
   });
-  for (const b of document.querySelectorAll('#moves [data-act]')) b.addEventListener('click', () => { emit('act', b.dataset.act); b.blur(); });
+  for (const b of document.querySelectorAll('#moves [data-act]')) b.addEventListener('click', () => {
+    emit('act', b.dataset.act); b.blur();
+    if (isTouch() && b.dataset.act !== 'song') setMovesOpen(false);
+  });
   for (const tab of document.querySelectorAll('#moves [data-tab]')) tab.addEventListener('click', () => {
     for (const t of document.querySelectorAll('#moves [data-tab]')) t.setAttribute('aria-selected', String(t === tab));
     for (const p of document.querySelectorAll('#moves [data-pane]')) p.classList.toggle('hidden', p.dataset.pane !== tab.dataset.tab);
   });
   document.body.classList.toggle('touch', isTouch());
+  // On a phone the panel starts closed so the walk stays visible; the Moves button opens it.
+  if (isTouch()) setMovesOpen(false);
+  tap('btn-moves', () => setMovesOpen(moves.classList.contains('closed')));
 }
 
 // Called once a frame, before anything reads `In`.
