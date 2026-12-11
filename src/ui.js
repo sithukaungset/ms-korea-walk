@@ -1,6 +1,6 @@
 // The screens: loading, the title card with the name and the look, pause, settings, achievements, credits.
 import { D } from './data.js';
-import { $, G, Settings, el, show, on, emit, isTouch } from './core.js';
+import { $, G, Settings, el, show, on, emit, isTouch, hint } from './core.js';
 import { QUALITY, setQuality, resolveQuality, setFov } from './engine.js';
 import { randomLook, cleanLook } from './figure.js';
 
@@ -40,6 +40,9 @@ export function initUI() {
   click('btn-roam', () => emit('start', 'roam'));
   click('btn-settings', () => { back = 'title'; openSettings(); });
   click('btn-credits', () => { back = 'title'; openScreen('credits'); });
+  click('btn-music-title', toggleMusic);
+  click('btn-music', toggleMusic);
+  paintMusic();
   // ---- pause
   click('btn-resume', () => emit('resume'));
   click('btn-restart', () => emit('start', 'tour'));
@@ -85,6 +88,20 @@ export function initUI() {
   $('credits-trademark').textContent = D.meta.trademark_note;
   on('ach', achCount);
   achCount();
+}
+
+function paintMusic() {
+  const on = Settings.v.music !== false;
+  $('btn-music').setAttribute('aria-pressed', String(on));
+  $('btn-music').setAttribute('aria-label', on ? 'Stop music' : 'Play music');
+  $('btn-music-label').textContent = on ? 'Music' : 'Music off';
+  $('btn-music-title').setAttribute('aria-pressed', String(on));
+  $('btn-music-title').textContent = on ? 'Stop music' : 'Play music';
+}
+function toggleMusic() {
+  Settings.set('music', Settings.v.music === false);
+  paintMusic();
+  hint(Settings.v.music === false ? 'Music off' : 'Music on', 1.6);
 }
 
 function openSettings() { settingsInfo(); openScreen('settings'); }

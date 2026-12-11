@@ -217,7 +217,7 @@ export function updateAudio(dt) {
   const B = D.g.dj, M = B.music, cam = R.camera;
   const dx = B.at.x - cam.position.x, dz = B.at.z - cam.position.z, dist = Math.hypot(dx, dz);
   let g = B.enabled ? M.level * (dist <= M.ref_m ? 1 : M.ref_m / (M.ref_m + M.rolloff * (dist - M.ref_m))) * (1 - smooth((dist - 170) / 60)) : 0;
-  if (G.mode === 'boot') g = 0;
+  if (G.mode === 'boot' || Settings.v.music === false) g = 0;
   Au.audible = g > 0.012;
   Au.level = g / M.level;
   if (!ctx || ctx.state !== 'running') return;
