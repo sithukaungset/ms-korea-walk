@@ -1,0 +1,17 @@
+{
+  "name": "ms-korea-walk",
+  "version": "1.0.0",
+  "description": "Walk around The K Twin Towers in Seoul, home of Microsoft Korea, at full scale in the browser. Built from OpenStreetMap data.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs --dev",
+    "data:fetch": "node tools/fetch_osm.mjs && node tools/fetch_elevation.mjs",
+    "data": "node tools/build_data.mjs",
+    "plan": "node tools/plan.mjs",
+    "check": "node tools/check.mjs",
+    "bot": "node tools/bot.mjs"
+  }
+}
