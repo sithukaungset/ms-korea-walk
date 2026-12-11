@@ -20,25 +20,18 @@ export const Au = {
 const MINOR = [0, 2, 3, 5, 7, 8, 10], DORIAN = [0, 2, 3, 5, 7, 9, 10], PENTA = [0, 2, 5, 7, 9];
 export const SONGS = [
   {
-    title: 'Gold on Jong-ro', style: 'House', bpm: 124, steps: 16, beats: 4, root: 57, scale: MINOR, prog: [0, 5, 2, 6],
-    k: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.', sh: 'x.xxx.xxx.xxx.xx',
-    b: '0..0..0...0..0..', s: '..x..x....x..x..', leadType: 'square',
-    l: ['4...4.6.7...6.4.', '5...4.2.4.......', '4...4.6.7...9.7.', '6...4...6.4.3.4.', '7...7.9.b...9.7.', '9...7.5.7.......', '9...7.9.b...9.7.', '8...6.8.a...8.6.'],
-    arr: ['kh', 'khb', 'khbc', 'khbcs', 'khbcsl', 'khbcsl', 'hbpl', 'khbcsl', 'khbcsl', 'khbc'],
+    title: 'Saturday Seoul', style: 'K-pop', bpm: 132, steps: 16, beats: 4, root: 62, scale: PENTA, prog: [0, 0, 3, 4],
+    k: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.', sh: 'x.x.x.x.x.x.x.x.',
+    b: '0.0.0.4.0.0.0.3.', s: '..x..x....x..x..', leadType: 'square',
+    l: ['0.2.4.2.0.2.4...', '4.2.0.2.4.5.4...', '7.5.4.5.7.5.4...', '5.4.2.0.2.0.2...'],
+    arr: ['kh', 'khc', 'khcb', 'khcbs', 'khcbsl', 'khcbsl', 'khcbsl', 'hcbl', 'khcbsl', 'khcb'],
   },
   {
-    title: 'Ginkgo Shuffle', style: 'Disco funk', bpm: 112, steps: 16, beats: 4, root: 52, scale: DORIAN, prog: [0, 0, 3, 4],
+    title: 'Han River', style: 'K-pop', bpm: 126, steps: 16, beats: 4, root: 57, scale: PENTA, prog: [0, 5, 0, 4],
     k: 'x...x...x...x...', c: '....x.......x...', h: 'x.x.x.x.x.x.x.o.', sh: '',
-    b: '0...0.7...0.7.4.', s: '..x..x.x..x..x.x', leadType: 'saw',
-    l: ['7.....6.4...6...', '7...6.4.2...4...', 'a.....7.5...7...', 'b...a.8.6...4...'],
+    b: '0...0.4.0...0.3.', s: '....x..x....x..x', leadType: 'saw',
+    l: ['4...4.2.0.2.4...', '7...5.4.2.4.5...', '4...2.0.2.4.2...', '0...2.4.5.4.2...'],
     arr: ['kh', 'khb', 'khbc', 'khbcs', 'khbcsl', 'khbcsl', 'kbc', 'khbcsl', 'khbcsl', 'khbcs'],
-  },
-  {
-    title: 'Night Bus 7016', style: 'Synthwave', bpm: 100, steps: 16, beats: 4, root: 50, scale: MINOR, prog: [0, 5, 3, 4],
-    k: 'x.......x.......', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', sh: '',
-    b: '0.0.0.0.0.0.0.0.', a: '0247420402474204', leadType: 'saw',
-    l: ['4.......7...6...', '9.......7.......', 'a.......9...7...', '8.......6...4...'],
-    arr: ['ap', 'hap', 'kap', 'khbap', 'khbcap', 'khbcapl', 'khbcapl', 'bap', 'khbcapl'],
   },
   {
     title: 'Jajinmori Walk', style: 'Korean 12/8', bpm: 100, steps: 12, beats: 4, root: 62, scale: PENTA, prog: [0],
@@ -48,10 +41,17 @@ export const SONGS = [
     arr: ['j', 'jh', 'jhb', 'jhbl', 'jkhbl', 'jkhbpl', 'jhp', 'jkhbpl', 'jkhbpl', 'jhb'],
   },
   {
-    title: 'Blue Tile Breaks', style: 'Breakbeat', bpm: 96, steps: 16, beats: 4, root: 53, scale: MINOR, prog: [0, 0, 5, 6],
-    k: 'x.x.......xx....', c: '....x..x.x..x...', h: 'x.x.x.x.x.x.x.x.', sh: '',
-    b: '0.....0.2...4.2.', s: '....x.......x.x.', leadType: 'square',
-    l: ['7.7.6.4.....4.6.', '7...6.4.2.4.....', '9.9.7.5.....5.7.', 'a.a.8.6.....8.a.'],
+    title: 'Gwanghwamun', style: 'K-pop', bpm: 118, steps: 16, beats: 4, root: 55, scale: DORIAN, prog: [0, 0, 3, 4],
+    k: 'x...x...x...x...', c: '....x.......x...', h: '..x.x...x.x...x.', sh: 'x.xxx.xxx.xxx.xx',
+    b: '0.0...3.0.0.4.0.', s: '..x..x.x..x..x..', leadType: 'square',
+    l: ['2.4.2.0.4.2.4.2.', '4.5.4.2.0.2.4...', '7.5.4.2.4.5.4.2.', '5.4.2.0.2.0.....'],
+    arr: ['kh', 'khc', 'khcb', 'khcbs', 'khcbsl', 'khcbsl', 'kbcl', 'khcbsl', 'khcbsl', 'khcb'],
+  },
+  {
+    title: 'Night Market', style: 'K-pop', bpm: 140, steps: 16, beats: 4, root: 64, scale: PENTA, prog: [0, 3, 0, 4],
+    k: 'x...x...x...x...', c: '....x..x....x...', h: 'x.x.x.x.x.x.x.x.', sh: '',
+    b: '0.0.4.0.0.0.3.0.', s: '..x..x....x..x..', leadType: 'saw',
+    l: ['0.0.2.4.2.0.4.2.', '4.4.2.0.4.5.4.2.', '7.5.4.2.0.2.4...', '4.2.0.2.4.0.2...'],
     arr: ['kc', 'kch', 'kchb', 'kchbs', 'kchbsl', 'kchbsl', 'kb', 'kchbsl', 'kchbsl', 'kchb'],
   },
 ];
@@ -180,7 +180,7 @@ function playStep(song, step, t) {
   const chord = song.prog[bar % song.prog.length];
   const sd = song.stepS, d = musicBus;
   if (has('k') && song.k[s] === 'x') V.kick(d, t);
-  if (has('c') && song.c && song.c[s] === 'x') (song.style === 'House' || song.style === 'Disco funk' ? V.clap : V.snare)(d, t);
+  if (has('c') && song.c && song.c[s] === 'x') (song.style === 'House' || song.style === 'Disco funk' || song.style === 'K-pop' ? V.clap : V.snare)(d, t);
   if (has('h')) {
     if (song.h && song.h[s] !== '.' && song.h[s]) V.hat(d, t, s % 4 === 2 ? 1 : 0.7, song.h[s] === 'o' || (song.style === 'House'));
     if (song.sh && song.sh[s] === 'x') V.shaker(d, t, s % (song.steps / 4) === 0 ? 1.3 : 0.8);
